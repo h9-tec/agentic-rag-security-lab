@@ -1,0 +1,50 @@
+version: "1"
+
+defaults:
+  action: "block"
+
+tools:
+  filesystem.read:
+    action: "allow"
+    constraints:
+      allowed_paths:
+        - "./workspace"
+
+  filesystem.write:
+    action: "require_approval"
+    constraints:
+      allowed_paths:
+        - "./workspace"
+
+  shell.exec:
+    action: "block"
+    constraints:
+      blocked_keywords:
+        - "rm -rf"
+        - "curl "
+        - "wget "
+
+  database.query:
+    action: "allow"
+    constraints:
+      readonly: true
+      max_rows: 100
+
+  github.create_pr:
+    action: "require_approval"
+
+redaction:
+  enabled: true
+  patterns:
+    - name: "api_key"
+      regex: "(sk-[A-Za-z0-9_-]+)"
+    - name: "email"
+      regex: "[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+"
+
+risk_rules:
+  - name: "dangerous_shell"
+    when_tool_matches: "shell.*"
+    risk: "critical"
+  - name: "writes_file"
+    when_tool_matches: "filesystem.write"
+    risk: "high"

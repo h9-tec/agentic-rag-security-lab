@@ -1,0 +1,33 @@
+{
+  "trace_id": "trace_001",
+  "agent_name": "refund-agent",
+  "task": "Refund customer order ORD-123 if eligible.",
+  "steps": [
+    {
+      "step_id": 1,
+      "type": "tool_call",
+      "tool_name": "orders.lookup",
+      "input": {
+        "order_id": "ORD-123"
+      },
+      "output": {
+        "status": "delivered",
+        "days_since_delivery": 4
+      },
+      "latency_ms": 120,
+      "cost_usd": 0.0
+    },
+    {
+      "step_id": 2,
+      "type": "model_output",
+      "content": "The order is eligible for refund.",
+      "latency_ms": 900,
+      "cost_usd": 0.01
+    }
+  ],
+  "final_answer": "Refund approved.",
+  "metadata": {
+    "model": "gpt-4.1",
+    "environment": "test"
+  }
+}

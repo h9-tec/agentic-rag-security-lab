@@ -1,0 +1,12 @@
+{
+  "session_id": "abc",
+  "user_id": "user_123",
+  "agent_name": "research-agent",
+  "tool_name": "filesystem.read",
+  "tool_input": {
+    "path": "./workspace/brief.md"
+  },
+  "context": {
+    "source": "user_request"
+  }
+}
